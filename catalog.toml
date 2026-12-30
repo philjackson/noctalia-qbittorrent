@@ -1,0 +1,12 @@
+[[plugin]]
+id = "philjackson/qbittorrent"
+name = "qBittorrent"
+version = "1.0.0"
+author = "philjackson"
+license = "MIT"
+icon = "download"
+description = "Shows qBittorrent downloading, seeding and completed counts in the bar, with a per-torrent details panel."
+deprecated = false
+plugin_api = 43
+tags = ["bar", "panel", "service", "network", "indicator"]
+dependencies = ["xdg-open"]

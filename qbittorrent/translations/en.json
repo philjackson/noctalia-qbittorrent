@@ -1,0 +1,82 @@
+{
+  "panel": {
+    "close": "Close",
+    "empty": "No torrents yet",
+    "empty_filter": "No torrents in this view",
+    "empty_hint": "Add a torrent in qBittorrent and it will show up here.",
+    "eta": "ETA {eta}",
+    "left": "{amount} left",
+    "open_settings": "Open settings",
+    "open_webui": "Open qBittorrent WebUI",
+    "peers": "Peers {connected}/{total}",
+    "ratio": "Ratio {ratio}",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "seeds": "Seeds {connected}/{total}",
+    "settings": "Settings",
+    "stale": "Cannot reach qBittorrent ({detail}). Showing the last known torrents.",
+    "state": {
+      "allocating": "Allocating",
+      "checking": "Checking",
+      "downloading": "Downloading",
+      "error": "Error",
+      "fetching": "Fetching metadata",
+      "forced": "Forced",
+      "missing_files": "Missing files",
+      "moving": "Moving",
+      "paused": "Paused",
+      "queued": "Queued",
+      "seeding": "Seeding",
+      "stalled": "Stalled"
+    },
+    "tabs": {
+      "all": "All",
+      "completed": "Completed",
+      "downloading": "Downloading",
+      "seeding": "Seeding"
+    },
+    "title": "qBittorrent",
+    "unconfigured": "qBittorrent is not set up yet. Add the Web UI URL and API key in the plugin settings.",
+    "updated": "Updated {time}"
+  },
+  "settings": {
+    "api_key": {
+      "description": "WebUI API key (starts with qbt_). Generate one in qBittorrent under Tools → Options → Web UI → API Key (qBittorrent 5.2 or newer).",
+      "label": "API key"
+    },
+    "refresh_seconds": {
+      "description": "How often to ask qBittorrent for torrent states, in seconds.",
+      "label": "Refresh interval (seconds)"
+    },
+    "url": {
+      "description": "Address of the qBittorrent WebUI, for example http://localhost:8080",
+      "label": "qBittorrent URL"
+    }
+  },
+  "widget": {
+    "auth_failed": "qBittorrent rejected the API key ({detail}). Check it in the plugin settings.",
+    "connecting": "Connecting to qBittorrent…",
+    "row": {
+      "completed": "Completed",
+      "downloading": "Downloading",
+      "seeding": "Seeding"
+    },
+    "stale": "Cannot reach qBittorrent ({detail}). Showing the last known counts.",
+    "tooltip": {
+      "completed": {
+        "one": "Completed: {count} torrent — fully downloaded, including seeding and paused",
+        "other": "Completed: {count} torrents — fully downloaded, including seeding and paused"
+      },
+      "downloading": {
+        "one": "Downloading: {count} torrent — not finished yet, including queued, stalled and paused",
+        "other": "Downloading: {count} torrents — not finished yet, including queued, stalled and paused"
+      },
+      "seeding": {
+        "one": "Seeding: {count} torrent — complete and uploading to peers",
+        "other": "Seeding: {count} torrents — complete and uploading to peers"
+      }
+    },
+    "unconfigured": "qBittorrent is not set up yet. Click to open the panel and configure it.",
+    "unreachable": "Cannot reach qBittorrent ({detail}). Check the URL and that qBittorrent is running."
+  }
+}

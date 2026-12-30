@@ -1,0 +1,61 @@
+id = "philjackson/qbittorrent"
+name = "qBittorrent"
+version = "1.0.0"
+plugin_api = 43
+author = "philjackson"
+license = "MIT"
+icon = "download"
+description = "Shows qBittorrent downloading, seeding and completed counts in the bar, with a per-torrent details panel."
+tags = ["bar", "panel", "service", "network", "indicator"]
+dependencies = ["xdg-open"]
+
+# Connection settings — shared by every entry, edited under Settings → Plugins.
+
+[[setting]]
+key = "url"
+type = "string"
+label_key = "settings.url.label"
+description_key = "settings.url.description"
+default = ""
+
+[[setting]]
+key = "api_key"
+type = "string"
+label_key = "settings.api_key.label"
+description_key = "settings.api_key.description"
+default = ""
+
+[[setting]]
+key = "refresh_seconds"
+type = "int"
+label_key = "settings.refresh_seconds.label"
+description_key = "settings.refresh_seconds.description"
+default = 5
+min = 1
+max = 300
+
+# Background poller: fetches torrent states from qBittorrent and publishes counts.
+
+[[service]]
+id = "poller"
+entry = "service.luau"
+
+# Bar widget: three glyphs, each with a count.
+
+[[widget]]
+id = "bar"
+entry = "widget.luau"
+
+# Torrent details dropdown: opened by clicking the bar widget.
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 440
+height = "content"
+max_height = 640
+placement = "attached"
+position = "auto"
+open_near_click = true
+dismiss_on_outside_click = true
+capture_keys = ["r"]
