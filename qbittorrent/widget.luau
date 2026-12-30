@@ -27,10 +27,11 @@ local function glyph(name, color)
     return ui.glyph({ name = name, color = color })
 end
 
--- Colour for one category: downloading green, seeding blue, completed keeps the
--- widget's default foreground. Zero and stale counts keep their hue but fade so
--- live numbers stand out.
-local function itemColor(role, n, muted)
+-- Colour for one category's icon: downloading green, seeding blue, completed
+-- keeps the widget's default foreground. Zero and stale counts keep their hue
+-- but fade so active counts stand out. The counts themselves always use the
+-- bar's normal text colour; only the icons carry the category colour.
+local function iconColor(role, n, muted)
     if role == nil then
         if muted or n == 0 then
             return "on_surface/" .. tostring(MUTED_ALPHA)
@@ -46,8 +47,7 @@ end
 -- One icon + number pair, carrying its own tooltip.
 local function statCell(item, stats, isVertical, muted, role)
     local n = count(stats, item.id)
-    local color = itemColor(role, n, muted)
-    local label = { key = "label-" .. item.id, text = tostring(n), color = color, maxLines = 1 }
+    local label = { key = "label-" .. item.id, text = tostring(n), maxLines = 1 }
     if isVertical then
         label.fontSize = 10
         label.textAlign = "center"
@@ -58,7 +58,7 @@ local function statCell(item, stats, isVertical, muted, role)
         gap = isVertical and 2 or 4,
         align = "center",
         tooltip = trp("widget.tooltip." .. item.id, n),
-    }, { glyph(item.glyph, color), ui.label(label) })
+    }, { glyph(item.glyph, iconColor(role, n, muted)), ui.label(label) })
 end
 
 local function renderStats(stats, isVertical, stale, detail)

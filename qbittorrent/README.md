@@ -27,10 +27,11 @@ shows three icons with counts that match qBittorrent's sidebar filters:
 | `upload` | Seeding | Complete torrents that are running and uploading to peers |
 | `circle-check` | Completed | Torrents that are fully downloaded, including seeding and paused ones |
 
-Downloading is tinted green and seeding blue using the active theme's accent
-roles, picked at render time so the colours follow theme changes. Completed
-keeps the bar's default foreground. Zero and stale counts keep their hue but
-are faded.
+The downloading and seeding icons are tinted green and blue using the active
+theme's accent roles, picked at render time so the colours follow theme
+changes. The completed icon and all three counts use the bar's normal text
+colour. When a count is zero, or the counts are stale, its icon is faded so
+active counts stand out.
 
 Hover an icon for an explanation of its count; hover the widget itself for a
 summary. Click the widget to open the torrent details panel.
